@@ -250,26 +250,48 @@ Se han establecido las siguientes medidas:
 - No utilización de mecanismos para eludir restricciones de acceso.
 - No recopilación de datos personales.
 
-## 13. Resultados iniciales
+## 13. Resultados y verificación de la automatización
 
-En la ejecución realizada en el servidor el 8 de diciembre de 2026 se obtuvieron los siguientes resultados:
+El proyecto se ha probado mediante una ejecución manual en el servidor el 8 de diciembre de 2026 y una ejecución automática mediante cron el 9 de diciembre de 2026.
 
-| Indicador | Resultado |
-|---|---:|
-| Productos extraídos | 266 |
-| Categorías | 3 |
-| Identificadores únicos | 266 |
-| Productos duplicados en el CSV | 0 |
-| Peticiones HTTP | 27 |
-| Respuestas HTTP 200 | 27 |
-| Tiempo de extracción | 96,3 segundos |
-| Cobertura respecto al recuento anunciado | 100 % |
+Ambas ejecuciones han finalizado correctamente.
 
-Se detectó un registro adicional sin referencia o nombre, que fue descartado por el sistema de validación sin afectar al recuento final.
+| Indicador | Ejecución manual | Ejecución automática |
+|---|---:|---:|
+| Fecha | 08/12/2026 | 09/12/2026 |
+| Camisas | 47 | 47 |
+| Camisetas y tops | 126 | 126 |
+| Pantalones y shorts | 93 | 93 |
+| Total de productos | 266 | 266 |
+| Identificadores únicos | 266 | 266 |
+| Duplicados | 0 | 0 |
+| Peticiones HTTP correctas | 27/27 | 27/27 |
+| Duración del scraping | 96,32 s | 94,07 s |
+| Cobertura del catálogo anunciado | 100 % | 100 % |
 
-La ejecución manual en el servidor y la validación posterior del CSV han sido satisfactorias.
+### Verificación de cron
 
-La tarea cron está configurada y queda pendiente comprobar su primera ejecución automática, prevista para el 9 de diciembre de 2026.
+La primera ejecución automática se realizó el 9 de diciembre de 2026:
+
+- 08:00:01 — Inicio de la extracción.
+- 08:01:39 — Extracción y validación completadas.
+- 08:01:39 — Generación del CSV definitivo.
+- 08:01:42 — Envío correcto de la notificación por correo electrónico.
+
+Se comprobó la existencia de los siguientes archivos en el servidor:
+
+- `fecha2026-12-08-bimba.csv`
+- `fecha2026-12-09-bimba.csv`
+
+Cada archivo contiene 266 productos y una fila de cabecera.
+
+### Incidencias y calidad de los datos
+
+Durante el desarrollo se resolvieron problemas de compatibilidad entre versiones de Python, advertencias de configuración de Scrapy y errores asociados a la consola Telnet.
+
+En la ejecución automática únicamente se registró una advertencia correspondiente a un registro sin referencia o nombre. Este registro fue descartado sin afectar al número de productos esperados.
+
+La automatización ha quedado verificada y permanece activa para continuar recopilando datos diariamente.
 
 ## 14. Fuente de los datos
 
