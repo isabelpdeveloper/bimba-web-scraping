@@ -1,8 +1,8 @@
 # Web Scraping – Bimba y Lola
+> **Nota:** Proyecto educativo sin afiliación con Bimba y Lola. El código respeta robots.txt, aplica pausas entre peticiones y se detiene ante respuestas 403/429; úsalo solo conforme a los términos del sitio.
 
 **Autora:** Isabel Paredes  
 **Asignatura:** Big Data Aplicado  
-**Centro:** IES Abastos  
 **Curso:** Especialización en Inteligencia Artificial y Big Data  
 **Actividad:** RA1 – Web Scraping
 
@@ -211,12 +211,12 @@ El sistema incorpora los siguientes controles:
 
 ## 11. Automatización mediante cron
 
-El proyecto está desplegado en el servidor Ubuntu del IES Abastos.
+Ejemplo genérico de automatización en un servidor Linux mediante cron:
 
-Se ha configurado una tarea cron para ejecutar el programa todos los días a las 08:00, en la zona horaria Europe/Madrid.
+Ejemplo de tarea cron para ejecutar el programa todos los días a las 08:00, en la zona horaria Europe/Madrid:
 
 ```bash
-0 8 * * * /home/usuario/practica_webscraping/.venv/bin/python /home/usuario/practica_webscraping/ejecutar_scraper.py >> /home/usuario/practica_webscraping/logs/cron.log 2>&1
+0 8 * * * /ruta/a/tu/proyecto/.venv/bin/python /ruta/a/tu/proyecto/ejecutar_scraper.py >> /ruta/a/tu/proyecto/logs/cron.log 2>&1
 ```
 
 Para consultar la configuración:
